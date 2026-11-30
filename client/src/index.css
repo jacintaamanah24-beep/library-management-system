@@ -92,3 +92,127 @@ a:hover {
   margin-top: 18px;
   line-height: 1.6;
 }
+
+/* Navigation bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #17365d;
+  padding: 16px 5%;
+  color: white;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.navbar-brand {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.navbar-links a {
+  color: white;
+  margin: 0;
+}
+
+.navbar button,
+.booking-container button,
+.auth-container button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.navbar button {
+  background: #dc2626;
+}
+
+/* Booking page */
+.booking-container,
+.auth-container {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+.booking-container > p,
+.auth-container > p {
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+.booking-container form,
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-container label,
+.auth-container label {
+  font-weight: bold;
+  color: #243047;
+}
+
+.booking-container input,
+.booking-container select,
+.auth-container input {
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 13px;
+}
+
+.booking-container button,
+.auth-container button {
+  margin-top: 10px;
+}
+
+.booking-container button:hover,
+.auth-container button:hover {
+  background: #1d4ed8;
+}
+
+/* Form messages */
+.error-message {
+  color: #dc2626;
+  margin: 10px 0;
+}
+
+.success-message {
+  color: #15803d;
+  margin: 10px 0;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar-links {
+    gap: 12px;
+  }
+
+  .booking-container,
+  .auth-container {
+    margin: 20px 12px;
+    padding: 20px;
+  }
+}
