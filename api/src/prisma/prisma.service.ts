@@ -1,5 +1,4 @@
-
-import 'dotenv/config';
+﻿import 'dotenv/config';
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 
@@ -9,7 +8,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit {
     super({
       datasources: {
         db: {
-         url: process.env.DATABASE_URL,
+          url: process.env.DIRECT_URL,
         },
       },
     });
@@ -17,6 +16,5 @@ export class PrismaService extends PrismaClient implements OnModuleInit {
 
   async onModuleInit() {
     await this.$connect();
-    console.log('Connected to PostgreSQL successfully!');
   }
 }
