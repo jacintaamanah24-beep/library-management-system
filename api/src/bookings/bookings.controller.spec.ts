@@ -1,6 +1,7 @@
+
 import { Test } from '@nestjs/testing';
-import { BorrowRequestsController } from './borrow-requests.controller';
-import { BorrowRequestsService } from './borrow-requests.service';
+import { BorrowRequestsController } from '../borrow-requests/borrow-requests.controller.js';
+import { BorrowRequestsService } from '../borrow-requests/borrow-requests.service.js';
 
 describe('BorrowRequestsController', () => {
   let controller: BorrowRequestsController;
