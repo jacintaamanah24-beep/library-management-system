@@ -16,6 +16,7 @@ model User {
   createdAt      DateTime        @default(now())
   bookings       Booking[]
   borrowRequests BorrowRequest[]
+  reviews        Review[]
 }
 
 model Genre {
@@ -34,6 +35,7 @@ model Book {
   createdAt      DateTime        @default(now())
   genre          Genre           @relation(fields: [genreId], references: [id])
   borrowRequests BorrowRequest[]
+  reviews        Review[]
 }
 
 model BorrowRequest {
@@ -89,4 +91,20 @@ enum BookingStatus {
   PENDING
   CONFIRMED
   CANCELLED
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId Int
+  bookId Int
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
 }
